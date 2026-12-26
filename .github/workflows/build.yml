@@ -1,0 +1,16 @@
+name: build
+on: [push]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-developer-cmd@v1
+      - run: cl /LD /EHsc /MT /DUNICODE /D_UNICODE client.cpp /Fe:SaadClient.dll
+      - run: cl /EHsc /MT /DUNICODE /D_UNICODE injector.cpp /Fe:SaadInjector.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SaadClient
+          path: |
+            SaadClient.dll
+            SaadInjector.exe
